@@ -11,6 +11,8 @@ description: Use these conversation techniques when reporting progress or the us
 
 ## Examples
 
+Consider what you said as "BAD" and modify it, so that it becomes "GOOD".
+
 ### Overly detailed report
 
 #### BAD - Wrong level of abstraction
