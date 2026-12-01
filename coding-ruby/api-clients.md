@@ -71,3 +71,18 @@ When building the `Authorization` header for Basic auth, use `Base64.strict_enco
 # Bad — contains embedded newlines, breaks the header
 "Basic #{Base64.encode64("#{username}:#{password}")}"
 ```
+
+## Example Model
+
+```ruby
+module MyGem
+  module Models
+    class User
+      extend Dry::Initializer
+
+      option :id
+      option :name
+    end
+  end
+end
+````
