@@ -72,9 +72,10 @@ When building the `Authorization` header for Basic auth, use `Base64.strict_enco
 "Basic #{Base64.encode64("#{username}:#{password}")}"
 ```
 
-## Example Model
+## Examples
 
 ```ruby
+
 module MyGem
   module Models
     class User
@@ -85,4 +86,29 @@ module MyGem
     end
   end
 end
-````
+
+module MyGem
+  module Parsers
+    class User
+      include Calls
+
+      option :row
+
+      def call
+        ::MyGem::Models::User.new(id:, name:)
+      end
+
+      private
+
+      def id
+        row[:id]
+      end
+
+      def name
+        row.fetch_values(:first_name, :last_name].join(' ')
+      end
+    end
+  end
+end
+```
+
