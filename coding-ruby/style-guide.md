@@ -4,31 +4,6 @@
 
 - Never use `class << self`. Always use explicit `def self.method_name`.
 - Never use short or abbreviated variable names (`cp`, `x`, `i`, `rec`, `el`). Use full, descriptive names (`claimable_capability`, `record`, `index`, `element`). The name must make the variable's purpose obvious without the reader having to look at the collection it came from.
-- ActiveRecord scopes must always be prefixed with `scope_` (e.g. `scope :scope_unconsumed`, `scope :scope_active`). Never define a scope without the `scope_` prefix.
-
-```ruby
-# Bad
-scope :unconsumed, -> { where(consumed_at: nil) }
-
-# Good
-scope :scope_unconsumed, -> { where(consumed_at: nil) }
-```
-
-## Look for Scopes Before Writing Raw ActiveRecord in Controllers
-
-Before writing raw `where`/`order` chains in a controller, check the model for an existing scope that expresses the intent (e.g. `sorted_scope`, `with_employee_flag_scope`). Prefer chaining model scopes over inventing inline query logic; if no scope exists yet, add one to the model and use it in the controller.
-
-```ruby
-# Bad — raw ActiveRecord in controller
-::Commander.where(company_id: current_company.id)
-           .with_flag_scope(::Flag.employee)
-           .order(:name)
-
-# Good — named scopes on the model
-::Commander.in_company_scope(current_company)
-           .with_employee_flag_scope
-           .sorted_scope
-```
 
 ## File Placement (Zeitwerk)
 
@@ -326,12 +301,3 @@ end
 
 Commenting rules are language-agnostic and live in their own skill:
 read [`coding-commenting/SKILL.md`](../coding-commenting/SKILL.md) whenever you write or review comments.
-
-## Method structure in Rails Controllers
-
-- First CRUD methods (index, show, etc. as rubocop suggests)
-- Private methods start with methods used by `before_action` (in that order) e.g. `def find_user`
-- If, say, an `index` action outsource-calls methods like `index_html` and `index_json` then those come FIRST among private methods.
-- Then `def scope` (if needed)
-- Then any other private methods (convenience helpers)
-- At last `def permitted_attributes` and `def some_model_name_params`

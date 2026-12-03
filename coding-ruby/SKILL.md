@@ -15,6 +15,7 @@ This skill is split into focused sub-files. Read the relevant one depending on w
 |------|-------------|
 | [`api-clients.md`](api-clients.md) | Write Ruby code to connect to an external HTTP API |
 | [`new-project.md`](new-project.md) | Checklist for starting a green-field ruby or rails project |
+| [`rails.md`](rails.md) | Rails conventions |
 | [`style-guide.md`](style-guide.md) | Module methods, service objects, or using `calls`/`tron` gems |
 | [`system-tests.md`](system-tests.md) | Writing Rails browser system tests — Rack vs Browser, URL helpers, Sidekiq, PDF downloads, Capybara patterns |
 | [`test-folder-structure.md`](test-folder-structure.md) | Setting up or navigating test directory structures (Rails vs pure Ruby) |
