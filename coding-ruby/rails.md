@@ -2,6 +2,10 @@
 
 ## ActiveRecord
 
+`has_many`, `belongs_to`, etc. as well as `validates` always go in one single line (add a rubocop ignore to those)
+
+### Scopes
+
 Scopes must always be prefixed with `scope_`
 
 ```ruby
