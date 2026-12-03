@@ -74,15 +74,15 @@ module Orders
 end
 ```
 
-## Modern Ruby (3.4+)
+## Modern Ruby
 
-Always target Ruby 3.4+. Use `it` for single-argument block parameters instead of explicit `|arg|`.
+Target the latest stable Ruby version. Use `it` for single-argument block parameters instead of explicit `|arg|`.
 
 ```ruby
 # Bad — verbose explicit block param
 list.any? { |item| item.active? }
 
-# Good — Ruby 3.4 `it` block param
+# Good — Ruby 3.4+ `it` block param
 list.any? { it.active? }
 
 # Good — still acceptable for multi-arg or clarity
