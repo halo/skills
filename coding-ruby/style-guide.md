@@ -223,6 +223,7 @@ class CreateContactAddress
     do_check_validity
       .on_success { do_post }
       .on_success { do_parse }
+      .on_success { do_upload(it) } # `it` here is whatever `do_parse` returned
   end
 
   private
@@ -238,7 +239,8 @@ class CreateContactAddress
   end
 
   def do_post
-    # Store intermediate results in private accessors.
+    # If you need to access a variable from multiple steps,
+    # store intermediate results in private accessors.
     self.response = HTTP.post('/contact-addresses', json: contact_address.to_h)
 
     if response.status == 201
@@ -250,6 +252,12 @@ class CreateContactAddress
 
   def do_parse
     Tron.success(:parsed, id: response.body['id'])
+  end
+
+  # If a step only needs input from the previous step, pass it in rather than a private accessor.
+  def do_upload(parsing) # Use present continuous tense for the tron Data object if possible
+    Upload.call(id: parsing.id)
+    Tron.success :upload_complete, id: parsing.id
   end
 
   # Helper methods come after the `do_` action methods
